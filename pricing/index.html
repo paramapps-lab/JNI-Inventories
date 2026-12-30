@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prices | JNI Inventories</title>
-    <meta name="description" content="JNI Inventories price list. Inventory reports from £130 for a 1 bed property, furnished or unfurnished. Mid-term inspection £45.">
+    <meta name="description" content="Inventory prices by bedroom: 1 bed £130, 2 bed £150, 3 bed £170, 4 bed £190, 5 bed £210. Furnished or unfurnished. Mid-term inspection £45.">
     <meta name="theme-color" content="#e7bd70">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JNI Inventories">
+    <meta property="og:title" content="Prices | JNI Inventories">
+    <meta property="og:description" content="Inventory prices by bedroom: 1 bed £130, 2 bed £150, 3 bed £170, 4 bed £190, 5 bed £210. Furnished or unfurnished. Mid-term inspection £45.">
     <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/images/favicon-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/images/favicon-192.png">
     <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/styles.css">
     <script defer src="../assets/js/gsap.min.js"></script>
@@ -28,15 +34,20 @@
       <section class="section">
         <div class="container split-layout">
           <div>
-            <div class="skyline">
-              <div class="tower" style="--n:1"><span class="tower-price">£130</span><span class="tower-body" aria-hidden="true"><i></i></span><span class="tower-label">1 bed</span></div>
-              <div class="tower" style="--n:2"><span class="tower-price">£150</span><span class="tower-body" aria-hidden="true"><i></i><i></i></span><span class="tower-label">2 bed</span></div>
-              <div class="tower" style="--n:3"><span class="tower-price">£170</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i></span><span class="tower-label">3 bed</span></div>
-              <div class="tower" style="--n:4"><span class="tower-price">£190</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tower-label">4 bed</span></div>
-              <div class="tower" style="--n:5"><span class="tower-price">£210</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tower-label">5 bed</span></div>
+            <div class="skyline" role="group" aria-label="Choose the number of bedrooms">
+              <button type="button" class="tower" style="--n:1" data-beds="1" data-price="130" aria-pressed="false"><span class="tower-price">£130</span><span class="tower-body" aria-hidden="true"><i></i></span><span class="tower-label">1 bed</span></button>
+              <button type="button" class="tower" style="--n:2" data-beds="2" data-price="150" aria-pressed="true"><span class="tower-price">£150</span><span class="tower-body" aria-hidden="true"><i></i><i></i></span><span class="tower-label">2 bed</span></button>
+              <button type="button" class="tower" style="--n:3" data-beds="3" data-price="170" aria-pressed="false"><span class="tower-price">£170</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i></span><span class="tower-label">3 bed</span></button>
+              <button type="button" class="tower" style="--n:4" data-beds="4" data-price="190" aria-pressed="false"><span class="tower-price">£190</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tower-label">4 bed</span></button>
+              <button type="button" class="tower" style="--n:5" data-beds="5" data-price="210" aria-pressed="false"><span class="tower-price">£210</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tower-label">5 bed</span></button>
             </div>
           </div>
           <div class="price-copy">
+            <div class="quote" data-quote>
+              <div class="quote-line"><span><strong data-quote-name>2 bed inventory</strong>Furnished or unfurnished</span><b data-quote-price aria-live="polite">£150</b></div>
+              <label class="quote-extra"><input type="checkbox" data-quote-mid><span>Add a mid-term inspection</span><b>£45</b></label>
+              <a class="btn btn-light" href="../contact/" data-quote-book>Book this</a>
+            </div>
             <table class="price-table">
               <caption>Furnished or unfurnished</caption>
               <tbody>
@@ -45,12 +56,11 @@
                 <tr><th scope="row">3 bed</th><td>£170</td></tr>
                 <tr><th scope="row">4 bed</th><td>£190</td></tr>
                 <tr><th scope="row">5 bed</th><td>£210</td></tr>
+                <tr><th scope="row">Mid-term inspection</th><td>£45</td></tr>
               </tbody>
             </table>
-            <div class="mid-price"><div><strong>Mid-term inspection</strong>One visit during the tenancy</div><b>£45</b></div>
             <div class="actions">
-              <a class="btn btn-primary" href="../assets/pdf/JNI-Price-List.pdf" target="_blank" rel="noopener">Price list (PDF)</a>
-              <a class="btn btn-secondary" href="../contact/">Book now</a>
+              <a class="btn btn-secondary" href="../assets/pdf/JNI-Price-List.pdf" target="_blank" rel="noopener">Price list (PDF)</a>
             </div>
             <p style="margin-top:1.75rem">More than five bedrooms? <a class="inline-link" href="../contact/">Ask us for a quote</a>.</p>
           </div>

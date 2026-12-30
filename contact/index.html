@@ -3,10 +3,16 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | JNI Inventories</title>
-    <meta name="description" content="Contact JNI Inventories for reliable and professional inventory services across London and surrounding areas.">
+    <title>Contact and Booking | JNI Inventories</title>
+    <meta name="description" content="Book a property inventory in London. Call +44 7544 011035, email info@jniinventories.com or send your property details online.">
     <meta name="theme-color" content="#e7bd70">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JNI Inventories">
+    <meta property="og:title" content="Contact and Booking | JNI Inventories">
+    <meta property="og:description" content="Book a property inventory in London. Call +44 7544 011035, email info@jniinventories.com or send your property details online.">
     <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/images/favicon-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/images/favicon-192.png">
     <link rel="preload" href="../assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/styles.css">
     <script defer src="../assets/js/gsap.min.js"></script>
@@ -53,7 +59,7 @@
           </article>
 
           <article class="contact-form-card">
-            <h2 class="card-title">Send a Message</h2>
+            <h2 class="card-title">Request a booking</h2>
             <form
               class="form-grid"
               action="https://formspree.io/f/mojyzvda"
@@ -73,11 +79,25 @@
                 <label for="phone">Phone</label>
                 <input id="phone" autocomplete="tel" name="phone" type="tel">
               </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="report">Report</label>
+                  <select id="report" name="report"><option value="">Choose one</option><option>Inventory and check-in</option><option>Mid-term inspection</option><option>Check out</option><option>Inventory and mid-term</option><option>Not sure yet</option></select>
+                </div>
+                <div class="form-field">
+                  <label for="bedrooms">Bedrooms</label>
+                  <select id="bedrooms" name="bedrooms"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select>
+                </div>
+                <div class="form-field">
+                  <label for="date">Preferred date</label>
+                  <input id="date" name="preferred_date" type="date">
+                </div>
+              </div>
               <div class="form-field">
                 <label for="message">Message / How can we help?</label>
                 <textarea id="message" name="message" required></textarea>
               </div>
-              <button class="btn btn-primary" type="submit" data-form-submit>Send message</button>
+              <button class="btn btn-primary" type="submit" data-form-submit>Send booking request</button>
               <div class="form-success" data-form-success hidden>
                 Thank you. Your message has been received successfully and we will be in touch soon.
               </div>

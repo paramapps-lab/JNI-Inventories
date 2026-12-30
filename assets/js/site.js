@@ -65,19 +65,11 @@ function headerMarkup() {
   return `
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
-  <div class="header-topbar">
-    <div class="container header-topbar-inner">
-      <div class="topbar-left">
-        <a class="topbar-link" href="${PHONE_LINK}">${icons.phone}<span>${PHONE_DISPLAY}</span></a>
-        <a class="topbar-link" href="${EMAIL_LINK}">${icons.email}<span>${EMAIL}</span></a>
-      </div>
-      <span>Landlords, letting agents and tenants across London</span>
-    </div>
-  </div>
   <div class="header-main">
     <div class="container header-main-inner">
       <a class="brand" href="${url("")}" aria-label="JNI Inventories home"><img src="${url("assets/images/jni-logo.svg")}" width="717" height="172" alt="JNI Inventories"></a>
       <div class="nav-shell"><nav class="main-nav" aria-label="Primary"><ul>${navMarkup(false)}</ul></nav></div>
+      <a class="header-phone" href="${PHONE_LINK}">${icons.phone}<span><small>Call us</small>${PHONE_DISPLAY}</span></a>
       <a class="btn btn-primary header-book-btn" href="${url("contact/")}">Book now</a>
       <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation">
         <span></span><span></span><span></span><span class="sr-only">Menu</span>
@@ -199,6 +191,55 @@ function initContactForms() {
   });
 }
 
+/* ---- Price picker ----
+   Choosing a house sets the quote, and the booking form picks it up. */
+function initQuote() {
+  const quote = document.querySelector("[data-quote]");
+  const towers = [...document.querySelectorAll(".tower[data-beds]")];
+  if (!quote || !towers.length) return;
+  const mid = quote.querySelector("[data-quote-mid]");
+  let pick = towers.find(t => t.getAttribute("aria-pressed") === "true") || towers[0];
+  const show = () => {
+    towers.forEach(t => t.setAttribute("aria-pressed", String(t === pick)));
+    quote.querySelector("[data-quote-name]").textContent = `${pick.dataset.beds} bed inventory${mid.checked ? " and mid-term" : ""}`;
+    quote.querySelector("[data-quote-price]").textContent = `£${Number(pick.dataset.price) + (mid.checked ? 45 : 0)}`;
+  };
+  towers.forEach(t => t.addEventListener("click", () => { pick = t; show(); }));
+  mid.addEventListener("change", show);
+  quote.querySelector("[data-quote-book]").addEventListener("click", () => {
+    try { sessionStorage.setItem("jni-quote", JSON.stringify({ beds: pick.dataset.beds, mid: mid.checked })); } catch { /* private mode: the form just starts empty */ }
+  });
+  show();
+}
+
+function prefillBooking() {
+  const beds = document.querySelector("#bedrooms");
+  if (!beds) return;
+  try {
+    const q = JSON.parse(sessionStorage.getItem("jni-quote"));
+    if (!q) return;
+    beds.value = q.beds;
+    document.querySelector("#report").value = q.mid ? "Inventory and mid-term" : "Inventory and check-in";
+  } catch { /* nothing saved */ }
+}
+
+/* ---- Call and book bar on phones ---- */
+function initActionBar() {
+  if (document.body.dataset.page === "contact") return;
+  const bar = document.createElement("div");
+  bar.className = "action-bar";
+  bar.innerHTML = `<a class="btn btn-secondary" href="${PHONE_LINK}">Call</a><a class="btn btn-primary" href="${url("contact/")}">Book now</a>`;
+  document.querySelector("[data-site-footer]").append(bar);
+  const tour = document.querySelector("[data-tour]");
+  const sync = () => {
+    const past = tour ? tour.getBoundingClientRect().bottom < innerHeight * .6 : scrollY > 400;
+    const end = document.documentElement.scrollHeight - innerHeight - scrollY < 260;
+    bar.classList.toggle("is-on", past && !end);
+  };
+  sync();
+  addEventListener("scroll", sync, { passive: true });
+}
+
 /* ---- Motion ---- */
 function initSmoothScroll() {
   if (!window.Lenis) return;
@@ -208,44 +249,111 @@ function initSmoothScroll() {
   gsap.ticker.lagSmoothing(0);
 }
 
-/* The hero is the logo brought to life: the roof draws itself, then a scan
-   crosses the room, pins each item and fills in the report. */
-function heroMotion() {
-  const scene = document.querySelector(".scene");
-  if (!scene) return;
-  const q = gsap.utils.selector(scene);
-  const roof = q(".scene-roof path")[0];
-  const pins = q(".pin");
-  const rows = q(".sheet li");
-  const status = q(".sheet-status")[0];
-  const length = roof.getTotalLength();
+/* ---- House tour ----
+   The front door opens on load. Scrolling walks through it, then room to room while
+   the report fills in. Without motion the same content is a plain page section. */
+const softCap = v => Math.pow(Math.pow(v, -8) + 1, -1 / 8);
+const smooth = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
 
+function tourMotion() {
+  const tour = document.querySelector("[data-tour]");
+  if (!tour) return;
+  const $ = s => tour.querySelector(s);
+  const all = s => [...tour.querySelectorAll(s)];
+  const view = $(".tour-view"), house = $(".house"), leaf = $(".leaf"), copy = $(".hero-copy"), rooms = all(".room");
+  const first = rooms[0].querySelector(".room-media");
+  tour.classList.add("is-live");
+  $(".tour-nav").hidden = false;
+
+  /* Ticks stay on their objects however each photo is cropped */
+  const place = () => rooms.forEach(room => {
+    const box = room.querySelector(".room-media"), w = box.offsetWidth, h = box.offsetHeight;
+    const k = Math.max(w / 1920, h / 1280), fx = parseFloat(room.style.getPropertyValue("--fx")) / 100;
+    box.querySelectorAll(".pin").forEach(pin => {
+      const x = pin.dataset.x * 1920 * k + (w - 1920 * k) * fx;
+      pin.style.left = `${x}px`;
+      pin.style.top = `${pin.dataset.y * 1280 * k + (h - 1280 * k) / 2}px`;
+      pin.hidden = x < 24 || x > w - 24;
+    });
+  });
+
+  /* Door opening */
   gsap.timeline({ defaults: { ease: "power3.out" } })
     .from(".hero-title .line > span", { yPercent: 110, duration: .9, stagger: .09 }, .05)
-    .from(".hero-text, .hero-actions, .hero-trust-strip", { autoAlpha: 0, y: 22, duration: .7, stagger: .1 }, .4)
-    .fromTo(roof, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, .05)
-    .from(".scene-photo", { autoAlpha: 0, y: 50, duration: 1 }, .35)
-    .from(".sheet", { autoAlpha: 0, y: 40, duration: .8 }, .8);
+    .from(".hero-text, .hero-actions, .hero-trust-strip", { autoAlpha: 0, y: 22, duration: .7, stagger: .1 }, .4);
+  const door = { load: 0, walk: 0 };
+  const swing = () => { leaf.style.setProperty("--open", `${door.load * 58 + door.walk * 37}deg`); };
+  gsap.to(door, { load: 1, duration: 2.400, delay: .9, ease: "power2.inOut", onUpdate: () => walk() });
 
-  const scanTime = 4.2;
-  const loop = gsap.timeline({ delay: 1.7, repeat: -1, repeatDelay: 4.5 });
-  loop.set(status, { textContent: "Inspecting living room…" })
-    .to(pins, { scale: 0, duration: .25, stagger: .03 }, 0)
-    .to(q(".sheet li > *"), { autoAlpha: 0, duration: .25 }, 0)
-    .fromTo(".scene-scan", { left: "-30%", autoAlpha: 1 }, { left: "104%", duration: scanTime, ease: "none" }, .4)
-    .set(".scene-scan", { autoAlpha: 0 });
-  pins.forEach((pin, i) => {
-    const at = .4 + scanTime * (parseFloat(pin.style.left) + 4) / 134;
-    loop.to(pin, { scale: 1, duration: .55, ease: "back.out(2)" }, at)
-      .fromTo(rows[i].children, { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, duration: .4, stagger: .12, ease: "power2.out" }, at + .12);
+  /* Walking in: the camera centres on the doorway, then pushes through it */
+  let g = null;
+  const measure = () => {
+    const w = view.clientWidth, h = view.clientHeight, hw = house.offsetWidth, hh = house.offsetHeight;
+    g = { w, h, wide: innerWidth > 1023, left: house.offsetLeft, right: house.offsetLeft + hw, foot: house.offsetTop + hh, x: house.offsetLeft + hw * .4825, y: house.offsetTop + hh * .797, dh: hh * .3094 };
+    g.max = Math.max(w / (hw * .2), h / (g.dh * .94)) * 1.1;
+    place();
+  };
+  const cam = { p: 0 };
+  const walk = () => {
+    const k = Math.pow(g.max, cam.p) * (1 + .05 * (1 - door.load)), m = smooth(cam.p / .42);
+    /* never pull the photo's right or bottom edge into view */
+    const x = Math.max((g.w / 2 - g.x) * m, g.w - g.x - (g.right - g.x) * k);
+    const y = Math.max((g.h / 2 - g.y) * m, g.h - g.y - (g.foot - g.y) * k);
+    house.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+    /* the headline is pushed aside by the photo as it grows */
+    copy.style.transform = g.wide ? `translateX(${Math.min(0, g.x + x + (g.left - g.x) * k - g.left)}px)` : `translateY(${-cam.p * 260}%)`;
+    const s = softCap(1.5 * g.dh * k / g.h) * 1.06;
+    first.style.transform = `translate(${g.x + x - g.w / 2}px, ${g.y + y - g.h / 2}px) scale(${s})`;
+    door.walk = smooth((cam.p - .2) / .5);
+    swing();
+  };
+  measure();
+  walk();
+
+  const IN = 1.300, HOLD = .75, MOVE = .5;
+  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
+    trigger: tour, start: () => `top ${document.querySelector("[data-header]").offsetHeight}px`, end: "bottom bottom", scrub: .5, invalidateOnRefresh: true,
+    onRefreshInit: measure, onRefresh: walk
+  } });
+  tl.addLabel("front", 0)
+    .to(copy, { opacity: () => (innerWidth > 1023 ? 0 : 1), duration: .42 }, 0)
+    .to(cam, { p: 1, duration: IN, ease: "none", onUpdate: walk }, 0)
+    .to(leaf, { autoAlpha: 0, duration: .2 }, IN * .72)
+    .to(".front", { autoAlpha: 0, duration: .01 }, IN);
+  const fill = (room, at) => {
+    tl.fromTo(room.querySelectorAll(".pin"), { scale: 0 }, { scale: 1, duration: .16, stagger: .1, ease: "back.out(2)" }, at)
+      .fromTo(room.querySelectorAll("li > *"), { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: .14, stagger: .05 }, at + .03);
+  };
+  let at = IN;
+  tl.fromTo(rooms[0].querySelector(".room-card"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .25, ease: "power2.out" }, at - .12);
+  fill(rooms[0], at + .02);
+  tl.addLabel(rooms[0].dataset.room, at + .5);
+  at += HOLD;
+  rooms.slice(1).forEach((room, i) => {
+    tl.fromTo(room, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: MOVE, ease: "power1.inOut" }, at)
+      .fromTo(room.querySelector(".room-media"), { xPercent: 26, scale: 1.12 }, { xPercent: 0, scale: 1.04, duration: MOVE, ease: "power1.inOut" }, at)
+      .to(rooms[i], { xPercent: -14, duration: MOVE, ease: "power1.inOut" }, at);
+    fill(room, at + MOVE * .7);
+    tl.addLabel(room.dataset.room, at + MOVE + .3);
+    at += MOVE + HOLD * .8;
   });
-  loop.to(status, { autoAlpha: 0, y: -6, duration: .2 }, ">.1")
-    .set(status, { textContent: status.dataset.done })
-    .fromTo(status, { y: 8 }, { autoAlpha: 1, y: 0, duration: .4, ease: "power2.out" });
+  tl.to({}, { duration: .35 });
 
-  /* No work while the hero is off screen */
-  ScrollTrigger.create({ trigger: scene, start: "top bottom", end: "bottom top", onToggle: s => loop.paused(!s.isActive) });
-  gsap.to(".scene-photo img", { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  /* Steps along the bottom double as progress and shortcuts */
+  const steps = all("[data-step]");
+  const marks = steps.map((b, i) => (i ? tl.labels[b.dataset.step] - .5 : -1));
+  const sync = () => {
+    const t = tl.time();
+    let on = 0;
+    marks.forEach((m, i) => { if (t >= m) on = i; });
+    steps.forEach((b, i) => { b.classList.toggle("is-done", i < on); i === on ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+  };
+  tl.eventCallback("onUpdate", sync);
+  sync();
+  steps.forEach(b => b.addEventListener("click", () => {
+    const st = tl.scrollTrigger, y = st.start + (st.end - st.start) * tl.labels[b.dataset.step] / tl.duration();
+    window.lenis ? window.lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: "smooth" });
+  }));
 }
 
 function scrollMotion() {
@@ -274,7 +382,7 @@ function scrollMotion() {
       tl.from(t.querySelector(".tower-body"), { scaleY: 0, duration: .8, ease: "power3.out" }, i * .1)
         .from(price, { autoAlpha: 0, duration: .3 }, i * .1)
         .to(count, { v: target, duration: .9, ease: "power2.out", onUpdate: () => { price.textContent = `£${Math.round(count.v)}`; } }, i * .1)
-        .from([...t.querySelectorAll("i")].reverse(), { backgroundColor: "#4c565d", duration: .25, stagger: .09 }, .65 + i * .1);
+        .from([...t.querySelectorAll("i")].reverse(), { opacity: .15, duration: .25, stagger: .09, clearProps: "opacity" }, .65 + i * .1);
     });
   });
 
@@ -310,7 +418,7 @@ function initMotion() {
   if (reducedMotion || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   initSmoothScroll();
-  heroMotion();
+  tourMotion();
   scrollMotion();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
@@ -321,4 +429,7 @@ initMenu();
 initHeader();
 initContactForms();
 initAiic();
+initQuote();
+prefillBooking();
+initActionBar();
 initMotion();
