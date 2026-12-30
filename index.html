@@ -1,358 +1,214 @@
-
 <!DOCTYPE html>
 <html lang="en-GB">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JNI Inventories — Professional Property Inventory in London</title>
+    <title>JNI Inventories | Professional Property Inventory in London</title>
     <meta name="description" content="JNI Inventories offers fast, reliable and professional property inventory services across London. 48-hour turnaround, DBS-checked clerks, digital reports.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
-
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script defer src="assets/js/site.js"></script>
+    <meta name="theme-color" content="#e7bd70">
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./assets/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <script defer src="./assets/js/gsap.min.js"></script>
+    <script defer src="./assets/js/ScrollTrigger.min.js"></script>
+    <script defer src="./assets/js/lenis.min.js"></script>
+    <script defer src="./assets/js/site.js"></script>
   </head>
   <body data-page="home" data-root=".">
     <div data-site-header></div>
-    <div class="home-motion-layer" aria-hidden="true">
-      <span class="motion-runner motion-runner-a"></span>
-      <span class="motion-runner motion-runner-b"></span>
-      <span class="motion-scanline"></span>
-      <span class="motion-group motion-report-stack motion-inventory-checklist">
-        <span class="motion-card-head"></span>
-        <span class="motion-card-row"></span>
-        <span class="motion-card-row"></span>
-        <span class="motion-card-row"></span>
-      </span>
-      <span class="motion-group motion-measure-grid motion-floorplan">
-        <span class="motion-room motion-room-a"></span>
-        <span class="motion-room motion-room-b"></span>
-        <span class="motion-room motion-room-c"></span>
-        <span class="motion-measure-line"></span>
-      </span>
-      <span class="motion-group motion-path motion-photo-evidence">
-        <span class="motion-photo-card"></span>
-        <span class="motion-photo-card"></span>
-        <span class="motion-photo-card"></span>
-      </span>
-    </div>
 
-    <main>
-
-      <!-- ========================================================
-           HERO — Full-bleed background image with GSAP animations
-           ======================================================== -->
-      <section class="hero" aria-label="Welcome to JNI Inventories">
-
-        <!-- Background image -->
-        <img
-          class="hero-bg"
-          src="https://www.nobroker.in/blog/wp-content/uploads/2025/01/Top-Middle-Class-Small-House-Interior-Design-for-a-Living-Room.webp"
-          alt=""
-          aria-hidden="true"
-          fetchpriority="high"
-        >
-
-        <!-- Dark gradient overlay -->
-        <div class="hero-overlay" aria-hidden="true"></div>
-
-        <!-- Bottom accent line -->
-        <div class="hero-line" aria-hidden="true"></div>
-
+    <main id="main">
+      <section class="hero">
         <div class="container hero-grid">
-
-          <!-- Left: copy -->
           <div class="hero-copy">
-            <div class="hero-kicker" aria-label="Welcome">
-              London's Trusted Inventory Specialists
-            </div>
-
             <h1 class="hero-title">
-              <strong>Property Inventory</strong>
-              <em>Easy To Read Reports,</em>
-              delivered in 48 hours
+              <span class="line"><span>Easy-to-read</span></span>
+              <span class="line"><span>property reports,</span></span>
+              <span class="line"><span>in 48 hours</span></span>
             </h1>
-
-            <p class="hero-text">
-              Fast &amp; reliable inventory services across London and surrounding areas.
-              DBS-checked clerks, digital delivery and complete peace of mind.
-            </p>
-
+            <p class="hero-text">Fast, reliable inventory services across London and surrounding areas. DBS-checked clerks, digital delivery and complete peace of mind.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="./contact/">Enquire Online</a>
-              <a class="btn btn-outline-white" href="./services/">Our Services</a>
+              <a class="btn btn-primary" href="./contact/">Enquire online</a>
+              <a class="btn btn-secondary" href="./pricing/">See prices</a>
             </div>
-
-            <div class="hero-trust-strip" aria-label="Service guarantees">
-              <span>48-hour turnaround</span>
-              <span>DBS checked clerks</span>
-              <span>Digital reports</span>
-              <span>Same-day booking</span>
-            </div>
+            <ul class="hero-trust-strip">
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>48-hour turnaround</li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>DBS checked clerks</li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Digital reports</li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Same-day booking</li>
+            </ul>
           </div>
 
-        </div>
-
-        <!-- Scroll cue -->
-        <div class="hero-scroll-cue" aria-hidden="true">
-          <div class="hero-scroll-mouse"></div>
-          <span>Scroll</span>
+          <div class="scene" aria-hidden="true">
+            <svg class="scene-roof" viewBox="0 0 1000 340"><defs><clipPath id="roof-ends"><path d="M0 0H1000V340H0z" stroke="none"/></clipPath></defs><g clip-path="url(#roof-ends)"><path d="M-60 298.800L500 77L1060 298.800"/></g></svg>
+            <div class="scene-photo">
+              <img src="./assets/images/photos/living.webp" width="1400" height="1120" alt="" fetchpriority="high">
+              <div class="scene-scan"></div>
+              <span class="pin" style="left:20%;top:30%"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4L16 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+              <span class="pin" style="left:55%;top:21%"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4L16 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+              <span class="pin" style="left:68%;top:52%"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4L16 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+              <span class="pin" style="left:88%;top:64%"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4L16 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+            </div>
+            <div class="sheet">
+              <div class="sheet-head">Living room<img src="./assets/images/favicon.svg" width="26" height="26" alt=""></div>
+              <ul>
+                <li><span>Floor lamp</span><b>Working</b></li>
+                <li><span>Framed prints</span><b>As new</b></li>
+                <li><span>Sofa</span><b>Good</b></li>
+                <li><span>Throw and cushions</span><b class="fair">Light wear</b></li>
+              </ul>
+              <div class="sheet-status" data-done="Room complete, 4 items recorded">Room complete, 4 items recorded</div>
+            </div>
+          </div>
         </div>
       </section>
 
-
-      <!-- ========================================================
-           SERVICES
-           ======================================================== -->
       <section class="section" id="services">
         <div class="container">
-          <div class="spaced-header">
-            <div class="section-eyebrow">What We Offer</div>
-            <h2 class="section-title section-title-decorated">
-              Professional Property Inventory in London
-            </h2>
-            <p class="section-intro">
-              For professional property inventory in London &amp; surrounding areas, get in touch with us today.
-              Every report is clear, detailed and delivered fast.
-            </p>
+          <div class="section-head">
+            <h2 class="section-title">One record for the whole tenancy</h2>
+            <p class="section-intro">Three reports, each built on the last, so everyone can see what changed and when.</p>
           </div>
-
-          <div class="service-grid">
-            <article class="service-card">
-              <figure>
-                <img
-                  src="./assets/images/inventory-report.png"
-                  alt="Inventory Report illustration"
-                  loading="lazy"
-                >
-              </figure>
-              <div class="service-card-body">
-                <span class="service-card-tag">Check-In</span>
-                <h3 class="card-title">Inventory Report</h3>
-                <p>An inspection performed on a room-by-room, item-by-item basis. Report available in one click in your mailbox &amp; easy to download as PDF with timestamped photographs.</p>
-                <a class="btn btn-secondary" href="./inventory-report/">Find Out More</a>
-              </div>
+          <div class="journey">
+            <div class="journey-line" aria-hidden="true"><span></span></div>
+            <article class="stage">
+              <span class="stage-when">Moving in</span>
+              <figure><img src="./assets/images/inventory-report.webp" width="1000" height="816" alt="" loading="lazy"></figure>
+              <h3 class="card-title">Inventory Report</h3>
+              <p>An inspection performed room by room and item by item. Your report arrives by email, ready to download as a PDF with timestamped photographs.</p>
+              <a class="text-link" href="./inventory-report/">About the inventory report</a>
             </article>
-
-            <article class="service-card">
-              <figure>
-                <img
-                  src="./assets/images/midterm-inventory-check.png"
-                  alt="Mid-Term Report illustration"
-                  loading="lazy"
-                >
-              </figure>
-              <div class="service-card-body">
-                <span class="service-card-tag">Mid-Tenancy</span>
-                <h3 class="card-title">Mid-Term Report</h3>
-                <p>Represents reassurance. Detects potential issues including smoking, negligence, maintenance problems, unauthorised pets and illegal activity before they escalate.</p>
-                <a class="btn btn-secondary" href="./mid-term-report/">Find Out More</a>
-              </div>
+            <article class="stage">
+              <span class="stage-when">During the tenancy</span>
+              <figure><img src="./assets/images/midterm-inventory-check.webp" width="1000" height="816" alt="" loading="lazy"></figure>
+              <h3 class="card-title">Mid-Term Report</h3>
+              <p>Reassurance while the property is let. It picks up smoking, negligence, maintenance problems, unauthorised pets and illegal activity before they escalate.</p>
+              <a class="text-link" href="./mid-term-report/">About the mid-term report</a>
             </article>
-
-            <article class="service-card">
-              <figure>
-                <img
-                  src="./assets/images/checkout-inventory-check.png"
-                  alt="Check Out Report illustration"
-                  loading="lazy"
-                >
-              </figure>
-              <div class="service-card-body">
-                <span class="service-card-tag">Check-Out</span>
-                <h3 class="card-title">Check Out Report</h3>
-                <p>Item-by-item inspection against the check-in inventory. All changes are noted, responsibility is appointed &amp; action is suggested. Key collection on the last day can be arranged.</p>
-                <a class="btn btn-secondary" href="./check-out-report/">Find Out More</a>
-              </div>
+            <article class="stage">
+              <span class="stage-when">Moving out</span>
+              <figure><img src="./assets/images/checkout-inventory-check.webp" width="1000" height="816" alt="" loading="lazy"></figure>
+              <h3 class="card-title">Check Out Report</h3>
+              <p>Every item checked against the check-in inventory. Changes are noted, responsibility is assigned and action is suggested. Key collection on the last day can be arranged.</p>
+              <a class="text-link" href="./check-out-report/">About the check out report</a>
             </article>
           </div>
         </div>
       </section>
 
+      <section class="section section-surface" id="prices">
+        <div class="container price-wrap">
+          <div class="price-copy">
+            <h2 class="section-title">Priced by bedroom</h2>
+            <p class="section-intro">Furnished or unfurnished, the price is the same.</p>
+            <div class="mid-price"><div><strong>Mid-term inspection</strong>One visit during the tenancy</div><b>£45</b></div>
+            <div class="actions">
+              <a class="btn btn-primary" href="./assets/pdf/JNI-Price-List.pdf" target="_blank" rel="noopener">Price list (PDF)</a>
+              <a class="btn btn-secondary" href="./contact/">Book now</a>
+            </div>
+          </div>
+          <div>
+            <div class="skyline">
+              <div class="tower" style="--n:1"><span class="tower-price">£130</span><span class="tower-body" aria-hidden="true"><i></i></span><span class="tower-label">1 bed</span></div>
+              <div class="tower" style="--n:2"><span class="tower-price">£150</span><span class="tower-body" aria-hidden="true"><i></i><i></i></span><span class="tower-label">2 bed</span></div>
+              <div class="tower" style="--n:3"><span class="tower-price">£170</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i></span><span class="tower-label">3 bed</span></div>
+              <div class="tower" style="--n:4"><span class="tower-price">£190</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tower-label">4 bed</span></div>
+              <div class="tower" style="--n:5"><span class="tower-price">£210</span><span class="tower-body" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="tower-label">5 bed</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- ========================================================
-           WHY JNI — BENEFITS
-           ======================================================== -->
+      <section class="section" id="sample-reports">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">See exactly what you will receive</h2>
+            <p class="section-intro">Open a full sample of each report. Every room is photographed, described and rated.</p>
+          </div>
+          <div class="reports">
+            <a class="report-link" href="./assets/pdf/JNI-Sample-Inventory-Check-In-Report.pdf" target="_blank" rel="noopener">
+              <span class="stack">
+                <img src="./assets/images/reports/inventory-check-in-2.webp" width="595" height="842" alt="" loading="lazy">
+                <img src="./assets/images/reports/inventory-check-in-1.webp" width="595" height="842" alt="Cover of the JNI sample inventory and check-in report" loading="lazy">
+              </span>
+              <strong>Inventory and check-in report</strong>
+              <span class="text-link">Open sample (PDF)</span>
+            </a>
+            <a class="report-link" href="./assets/pdf/JNI-Sample-Mid-Term-Report.pdf" target="_blank" rel="noopener">
+              <span class="stack">
+                <img src="./assets/images/reports/mid-term-2.webp" width="595" height="842" alt="" loading="lazy">
+                <img src="./assets/images/reports/mid-term-1.webp" width="595" height="842" alt="Cover of the JNI sample mid-term inspection report" loading="lazy">
+              </span>
+              <strong>Mid-term inspection report</strong>
+              <span class="text-link">Open sample (PDF)</span>
+            </a>
+            <a class="report-link" href="./assets/pdf/JNI-Sample-Check-Out-Report.pdf" target="_blank" rel="noopener">
+              <span class="stack">
+                <img src="./assets/images/reports/check-out-2.webp" width="595" height="842" alt="" loading="lazy">
+                <img src="./assets/images/reports/check-out-1.webp" width="595" height="842" alt="Cover of the JNI sample check-out report" loading="lazy">
+              </span>
+              <strong>Check-out report</strong>
+              <span class="text-link">Open sample (PDF)</span>
+            </a>
+          </div>
+          <div data-aiic></div>
+        </div>
+      </section>
+
       <section class="section section-surface" id="why-jni">
         <div class="container">
-          <div class="spaced-header">
-            <div class="section-eyebrow">Why JNI Inventories?</div>
-            <h2 class="section-title">
-              Flexibility, efficiency &amp; a hassle-free service.
-            </h2>
-            <p class="section-intro">
-              We believe every landlord, tenant and letting agent deserves an inventory process that works seamlessly — from first contact to final report.
-            </p>
+          <div class="section-head">
+            <h2 class="section-title">Flexible, efficient and hassle-free</h2>
           </div>
-
-          <div class="benefit-grid">
-            <article class="benefit-item">
-              <img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/i1.png" alt="48 Hour Turnaround" loading="lazy">
-              <h3>48-Hour Turnaround</h3>
-            </article>
-            <article class="benefit-item">
-              <img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/i2.png" alt="Tailored access" loading="lazy">
-              <h3>Tailored clerk access to your needs</h3>
-            </article>
-            <article class="benefit-item">
-              <img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/i3.png" alt="DBS checked clerks" loading="lazy">
-              <h3>DBS checked &amp; trained clerks</h3>
-            </article>
-            <article class="benefit-item">
-              <img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/i4.png" alt="Call, text and e-mail" loading="lazy">
-              <h3>Call, text &amp; e-mail updates</h3>
-            </article>
-            <article class="benefit-item">
-              <img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/i5.png" alt="Book 48 hours in advance" loading="lazy">
-              <h3>Book as little as 48 hours in advance</h3>
-            </article>
-            <article class="benefit-item">
-              <img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/i6.png" alt="24/7 booking" loading="lazy">
-              <h3>24/7 booking via telephone service</h3>
-            </article>
-          </div>
-
-          <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-            <a class="btn btn-primary"    href="./services/">Browse Services</a>
-            <a class="btn btn-secondary"  href="./contact/">Get a Quote</a>
+          <div class="reasons">
+            <div class="reason"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 5a18 18 0 1 1-.1 0"/><path class="s" d="M23 13v11l8 5"/></svg><h3>48-hour turnaround</h3></div>
+            <div class="reason"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M15 21a9 9 0 1 1-.1 0"/><path class="s" d="M21.500 23.500L40 5M33 12l6 6M27 18l4 4"/></svg><h3>Tailored clerk access to your needs</h3></div>
+            <div class="reason"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 4l16 6v12c0 10-7 17-16 20C14 39 7 32 7 22V10z"/><path class="s" d="M15 23l6 6 11-12"/></svg><h3>DBS checked and trained clerks</h3></div>
+            <div class="reason"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M5 7h36v25H22l-9 8v-8H5z"/><path class="s" d="M13 16h20M13 23h13"/></svg><h3>Call, text and email updates</h3></div>
+            <div class="reason"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M6 10h34v31H6zM6 19h34"/><path class="s" d="M15 5v9M31 5v9M16 30l5 5 9-10"/></svg><h3>Book as little as 48 hours in advance</h3></div>
+            <div class="reason"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M13 4h20v38H13z"/><path class="s" d="M20 36h6M19 10h8"/></svg><h3>24/7 booking via telephone service</h3></div>
           </div>
         </div>
       </section>
 
-
-      <!-- ========================================================
-           PROCESS STRIP
-           ======================================================== -->
       <section class="section" id="process">
         <div class="container">
-          <div class="spaced-header">
-            <div class="section-eyebrow">How It Works</div>
-            <h2 class="section-title">Simple. Fast. Professional.</h2>
-            <p class="section-intro">From booking to report delivery — our streamlined process keeps you informed every step of the way.</p>
+          <div class="section-head">
+            <h2 class="section-title">From booking to signed report</h2>
           </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; counter-reset: step;">
-            <div class="benefit-item" style="position:relative; counter-increment: step;">
-              <div style="width:48px;height:48px;background:var(--c-forest);color:var(--c-white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;margin:0 auto 1rem;">1</div>
-              <h3 style="font-size:var(--fs-base);">Book Online or by Phone</h3>
-              <p style="font-size:var(--fs-sm);color:var(--c-mid-gray);margin-top:0.5rem;">Same-day and 48-hour appointments available. Just call or use our online enquiry form.</p>
-            </div>
-            <div class="benefit-item">
-              <div style="width:48px;height:48px;background:var(--c-forest);color:var(--c-white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;margin:0 auto 1rem;">2</div>
-              <h3 style="font-size:var(--fs-base);">Clerk Attends Property</h3>
-              <p style="font-size:var(--fs-sm);color:var(--c-mid-gray);margin-top:0.5rem;">Our DBS-checked, trained clerk arrives and performs a thorough room-by-room inspection.</p>
-            </div>
-            <div class="benefit-item">
-              <div style="width:48px;height:48px;background:var(--c-forest);color:var(--c-white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;margin:0 auto 1rem;">3</div>
-              <h3 style="font-size:var(--fs-base);">Report Compiled &amp; Sent</h3>
-              <p style="font-size:var(--fs-sm);color:var(--c-mid-gray);margin-top:0.5rem;">Digital report with timestamped photos delivered straight to your inbox within 48 hours.</p>
-            </div>
-            <div class="benefit-item">
-              <div style="width:48px;height:48px;background:var(--c-forest);color:var(--c-white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;margin:0 auto 1rem;">4</div>
-              <h3 style="font-size:var(--fs-base);">Sign &amp; Store Securely</h3>
-              <p style="font-size:var(--fs-sm);color:var(--c-mid-gray);margin-top:0.5rem;">Tenants can sign online. All parties receive an instant copy, downloadable as PDF.</p>
-            </div>
-          </div>
+          <ol class="steps">
+            <li><span class="step-num" aria-hidden="true">1</span><h3>Book online or by phone</h3><p>Same-day and 48-hour appointments available. Call us or use the enquiry form.</p></li>
+            <li><span class="step-num" aria-hidden="true">2</span><h3>A clerk visits</h3><p>A DBS-checked, trained clerk inspects the property room by room.</p></li>
+            <li><span class="step-num" aria-hidden="true">3</span><h3>Your report arrives</h3><p>A digital report with timestamped photos reaches your inbox within 48 hours.</p></li>
+            <li><span class="step-num" aria-hidden="true">4</span><h3>Sign and store</h3><p>Tenants can sign online. Everyone receives an instant copy to download as a PDF.</p></li>
+          </ol>
         </div>
       </section>
 
-
-      <!-- ========================================================
-           CLIENTS
-           ======================================================== -->
-      <section class="section section-surface" id="clients">
+      <section class="section section-surface" id="who-we-help">
         <div class="container">
-          <div class="spaced-header">
-            <div class="section-eyebrow">Our Clients</div>
-            <h2 class="section-title">
-              Built on a foundation of 100% customer satisfaction.
-            </h2>
-            <p class="section-intro">Trusted by landlords, tenants and letting agents across London.</p>
+          <div class="section-head">
+            <h2 class="section-title">Fair to everyone in the tenancy</h2>
           </div>
-
-          <div class="client-logo-grid">
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2024/08/lo2.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2024/08/lo3.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/70c3a068-71f5-4e42-8085-86712fa7b21e.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/lo4.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/lo5.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2024/08/i10.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/lo6.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2023/08/lo7.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2024/08/HMP.png" alt="Client" loading="lazy"></div>
-            <div class="client-logo-card"><img src="https://www.captureinventory.co.uk/wp-content/uploads/2024/08/John-D-Wood.png" alt="Client" loading="lazy"></div>
+          <div class="audience">
+            <div><h3>Landlords</h3><p>Smooth booking, prompt attendance and a clear record of your property that is straightforward to review.</p></div>
+            <div><h3>Letting agents</h3><p>Clear communication, quick updates and an organised process, even when the schedule is tight.</p></div>
+            <div><h3>Tenants</h3><p>Detailed, balanced reports that make it easy to compare check-in and check-out later on.</p></div>
           </div>
+          <div class="actions"><a class="btn btn-secondary" href="./testimonials/">Read testimonials</a></div>
         </div>
       </section>
 
-
-      <!-- ========================================================
-           TESTIMONIALS
-           ======================================================== -->
-      <section class="section" id="testimonials">
-        <div class="container">
-          <div class="spaced-header">
-            <div class="section-eyebrow">Client Feedback</div>
-            <h2 class="section-title">
-              Why landlords, tenants and agents value a smooth reporting process.
-            </h2>
-            <p class="section-intro">
-              A professional inventory service is judged on communication, speed and how easy the final report is to review when it matters most.
-            </p>
-          </div>
-
-          <div class="testimonial-preview-grid">
-            <article class="testimonial-preview-card">
-              <span class="testimonial-preview-badge">Often mentioned</span>
-              <p>Smooth booking, prompt attendance and a report format that feels straightforward to review are the qualities many landlords tend to value most.</p>
-              <div class="testimonial-preview-meta">
-                <strong>Landlord</strong>
-                <span>South West London</span>
-              </div>
-            </article>
-
-            <article class="testimonial-preview-card">
-              <span class="testimonial-preview-badge">Often mentioned</span>
-              <p>Clear communication, quick updates and an organised process are what letting agents look for when arranging reports on a tight schedule.</p>
-              <div class="testimonial-preview-meta">
-                <strong>Letting Agent</strong>
-                <span>Richmond upon Thames</span>
-              </div>
-            </article>
-
-            <article class="testimonial-preview-card">
-              <span class="testimonial-preview-badge">Often mentioned</span>
-              <p>Tenants appreciate reports that feel detailed, balanced and easy to follow — especially when check-in and check-out records need to be compared later on.</p>
-              <div class="testimonial-preview-meta">
-                <strong>Tenant</strong>
-                <span>East London</span>
-              </div>
-            </article>
-          </div>
-
-          <div style="margin-top: 3rem; display:flex; justify-content:center;">
-            <a class="btn btn-secondary" href="./testimonials/">Read All Testimonials</a>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- ========================================================
-           CTA STRIP
-           ======================================================== -->
-      <div class="cta-strip">
+      <section class="cta-strip">
         <div class="container">
           <h2>Ready to book your inventory?</h2>
           <p>Get in touch today for a fast, professional and impartial inventory report anywhere in London.</p>
           <div class="cta-strip-actions">
-            <a class="btn btn-light"         href="./contact/">Book Online</a>
-            <a class="btn btn-outline-white" href="tel:02071835182">0207 183 5182</a>
+            <a class="btn btn-light" href="./contact/">Book online</a>
+            <a class="btn btn-outline-white" href="tel:02071835182">Call 0207 183 5182</a>
           </div>
         </div>
-      </div>
-
+      </section>
     </main>
 
     <div data-site-footer></div>
