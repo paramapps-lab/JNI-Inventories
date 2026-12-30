@@ -1,7 +1,7 @@
 /* JNI Inventories: shared header and footer, menu, contact form and motion. */
 
-const PHONE_DISPLAY = "0207 183 5182";
-const PHONE_LINK = "tel:02071835182";
+const PHONE_DISPLAY = "+44 7544 011035";
+const PHONE_LINK = "tel:+447544011035";
 const EMAIL = "info@jniinventories.com";
 const EMAIL_LINK = `mailto:${EMAIL}`;
 const ADDRESS = "28 Hanson, Lower Richmond Road, SW14 7SH";

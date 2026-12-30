@@ -13,6 +13,7 @@ OUT = ROOT / "assets/pdf"
 IMG = ROOT / "assets/images"
 AIIC = IMG / "aiic-logo.svg"
 
+PHONE = "+44 7544 011035"
 EMAIL = "info@jniinventories.com"
 WEB = "www.jniinventories.com"
 PRICES = [(1, 130), (2, 150), (3, 170), (4, 190), (5, 210)]
@@ -78,7 +79,7 @@ ROOF = ('<svg viewBox="0 0 174 132" preserveAspectRatio="none">'
 
 
 def foot(n, label):
-    return f'<div class="foot"><span>{EMAIL} &nbsp; {WEB}</span><span>{label}</span><span>Page {n}</span></div>'
+    return f'<div class="foot"><span>{PHONE} &nbsp; {EMAIL} &nbsp; {WEB}</span><span>{label}</span><span>Page {n}</span></div>'
 
 
 def page(n, title, body):
@@ -292,7 +293,7 @@ def price_list():
         f'<p class="intro">Inventory reports across London, priced by the number of bedrooms.</p>'
         f'<div class="band"></div><h2>Furnished or unfurnished</h2><div class="row">{towers}</div>'
         f'<div class="mid"><div><strong>Mid-term inspection</strong><p>One visit during the tenancy, with a written report and photographs</p></div><b>£{MID_TERM}</b></div>'
-        f'<div class="foot"><span>To book, email <strong>{EMAIL}</strong></span><span>{WEB}</span></div></section>')
+        f'<div class="foot"><span>To book, call <strong>{PHONE}</strong> or email <strong>{EMAIL}</strong></span><span>{WEB}</span></div></section>')
 
 
 DOCS = {
